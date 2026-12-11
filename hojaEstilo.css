@@ -1,3 +1,4 @@
+/* Estilos de la página personal */
 body {
     margin: 0;
     background-color: #ffee8c;
@@ -15,17 +16,15 @@ h1 {
     margin: 20px 0;
 }
 
-p {text-align: center;
-}
+p { text-align: center; }
 
-section {
-    text-align: center;
-}
+section { text-align: center; }
 
 section img {
     width: 600px;
     max-width: 90%;
     border-radius: 20px;
+    transition: transform .2s ease;
 }
 
 section iframe {
@@ -36,14 +35,12 @@ section iframe {
     border-radius: 25px;
     display: block;
     margin: 20px auto;
+    transition: transform .2s ease;
 }
 
-main a {
-    color: black;
-    text-decoration: none;
-}
+main a { color: black; text-decoration: none; }
 
-main {
+body:not(.login-page) main {
     background-color: #ffde21;
     color: black;
     font-family: Arial, sans-serif;
@@ -59,4 +56,112 @@ footer {
     text-align: center;
     padding: 20px;
     margin-top: 60px;
+}
+
+/* Login y bienvenida */
+.login-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #ffee8c, #ffde21);
+}
+
+.login-card {
+    box-sizing: border-box;
+    width: min(100%, 420px);
+    margin: 0;
+    padding: 34px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .14);
+}
+
+.login-card h1 {
+    margin: 4px 0 10px;
+    color: #242424;
+    -webkit-text-stroke: 0;
+    font-size: clamp(2rem, 7vw, 2.6rem);
+}
+
+.login-card .eyebrow {
+    margin: 0;
+    color: #806500;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.login-card .intro {
+    margin: 0 0 26px;
+    color: #555;
+    line-height: 1.5;
+}
+
+#login-form { display: grid; gap: 9px; }
+
+#login-form label {
+    margin-top: 8px;
+    color: #292929;
+    font-weight: 700;
+}
+
+#login-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #c8c8c8;
+    border-radius: 9px;
+    font: inherit;
+}
+
+#login-form input:focus {
+    outline: 3px solid rgba(255, 222, 33, .4);
+    border-color: #9a7900;
+}
+
+#login-submit, #cerrar-sesion {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #171717;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#login-submit:hover, #cerrar-sesion:hover { background: #454545; }
+
+#login-submit:disabled { opacity: .65; cursor: wait; }
+
+.form-message {
+    min-height: 1.4em;
+    margin: 4px 0 0;
+    font-size: .9rem;
+}
+
+.form-message.error { color: #b42318; }
+
+.back-link {
+    display: block;
+    margin-top: 22px;
+    color: #665200;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.welcome-card { text-align: center; }
+.welcome-card .welcome-user {
+    margin: 20px 0;
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .login-card { padding: 26px 21px; }
 }
