@@ -1,5 +1,6 @@
-// La URL y la publishable key son públicas por diseño.
-// Nunca pongas una secret key o service_role key en este archivo.
+// Cliente de Supabase: URL y publishable key del proyecto.
+// La publishable key está diseñada para usarse en el navegador.
+// Nunca incluir aquí una secret key ni una service_role key.
 const SUPABASE_URL = "https://hypxybgvxvpwfqflijty.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_x6A2XiGzM9F2Qlk9xwBUvA_UK3HoJJz";
 
@@ -9,7 +10,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 const form = document.getElementById("login-form");
-const usuarioInput = document.getElementById("usuario");
+const correoInput = document.getElementById("correo");
 const passwordInput = document.getElementById("contrasena");
 const mensaje = document.getElementById("login-mensaje");
 const boton = document.getElementById("login-submit");
@@ -21,32 +22,23 @@ form.addEventListener("submit", async (event) => {
 
     if (!form.reportValidity()) return;
 
-    const usuario = usuarioInput.value.trim().toLowerCase();
-    const contrasena = passwordInput.value;
-
     boton.disabled = true;
-    boton.textContent = "Validando...";
+    boton.textContent = "Verificando...";
 
     try {
-        const { data, error } = await supabaseClient.functions.invoke("login-usuario", {
-            body: { usuario, contrasena }
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: correoInput.value.trim(),
+            password: passwordInput.value
         });
 
-        if (error || !data?.session?.access_token || !data?.session?.refresh_token) {
-            throw new Error("Credenciales inválidas");
+        if (error || !data.user || !data.session) {
+            throw new Error("Credenciales incorrectas");
         }
-
-        const { error: sessionError } = await supabaseClient.auth.setSession({
-            access_token: data.session.access_token,
-            refresh_token: data.session.refresh_token
-        });
-
-        if (sessionError) throw sessionError;
 
         window.location.assign("bienvenida.html");
     } catch (error) {
-        console.error("Error de inicio de sesión:", error);
-        mensaje.textContent = "Usuario o contraseña inválidos. Verifica los datos e inténtalo de nuevo.";
+        console.error("No fue posible iniciar sesión:", error);
+        mensaje.textContent = "Correo o contraseña incorrectos. Inténtalo nuevamente.";
         mensaje.classList.add("error");
         passwordInput.value = "";
         passwordInput.focus();
