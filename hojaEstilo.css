@@ -1,4 +1,4 @@
-/* Estilos de la página personal */
+/* Página personal */
 body {
     margin: 0;
     background-color: #ffee8c;
@@ -17,7 +17,6 @@ h1 {
 }
 
 p { text-align: center; }
-
 section { text-align: center; }
 
 section img {
@@ -48,6 +47,30 @@ body:not(.login-page) main {
     margin: 30px auto;
     max-width: 800px;
     border-radius: 15px;
+}
+
+.conoceme {
+    margin-top: 32px;
+    padding: 20px 12px;
+    border-top: 2px solid rgba(0, 0, 0, .15);
+}
+
+.conoceme h2 { text-align: center; }
+
+.cta-login {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 12px 24px;
+    border-radius: 9px;
+    background: #171717;
+    color: white;
+    font-weight: 700;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.cta-login:hover {
+    background: #454545;
+    transform: translateY(-2px);
 }
 
 footer {
@@ -83,14 +106,6 @@ footer {
     color: #242424;
     -webkit-text-stroke: 0;
     font-size: clamp(2rem, 7vw, 2.6rem);
-}
-
-.login-card .eyebrow {
-    margin: 0;
-    color: #806500;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .12em;
 }
 
 .login-card .intro {
@@ -135,7 +150,6 @@ footer {
 }
 
 #login-submit:hover, #cerrar-sesion:hover { background: #454545; }
-
 #login-submit:disabled { opacity: .65; cursor: wait; }
 
 .form-message {
@@ -158,10 +172,11 @@ footer {
 .welcome-card .welcome-user {
     margin: 20px 0;
     color: #333;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 700;
 }
 
 @media (max-width: 480px) {
     .login-card { padding: 26px 21px; }
+    section iframe { height: auto; aspect-ratio: 16 / 9; }
 }
