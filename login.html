@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ingresa con tu correo y contraseña.">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="hojaEstilo.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <h1>¿Te conozco?</h1>
+        <p class="intro">Ingresa tu correo y contraseña para averiguarlo.</p>
+        <form id="login-form">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email"
+                placeholder="nombre@correo.com" autocomplete="username"
+                maxlength="254" required>
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password"
+                placeholder="Escribe tu contraseña" autocomplete="current-password"
+                minlength="6" maxlength="128" required>
+            <button id="login-submit" type="submit">Enviar</button>
+            <p id="login-mensaje" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+        <a class="back-link" href="index.html">Volver a la página principal</a>
+    </main>
+</body>
+</html>
