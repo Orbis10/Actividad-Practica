@@ -6,12 +6,12 @@ async function comprobarSesion() {
     const { data, error } = await supabaseClient.auth.getUser();
 
     if (error || !data.user) {
-        window.location.replace("index.html");
+        window.location.replace("login.html");
         return;
     }
 
-    const nombre = data.user.user_metadata?.usuario || data.user.email || "Usuario";
-    document.getElementById("usuario-bienvenida").textContent = nombre;
+    document.getElementById("usuario-bienvenida").textContent =
+        data.user.email || "Has iniciado sesión correctamente";
 }
 
 document.getElementById("cerrar-sesion").addEventListener("click", async () => {
