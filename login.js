@@ -1,5 +1,5 @@
-// Configuración pública del proyecto. La publishable key puede estar en el navegador;
-// nunca coloques aquí una secret key ni una service_role key.
+// La URL y la publishable key son públicas por diseño.
+// Nunca pongas una secret key o service_role key en este archivo.
 const SUPABASE_URL = "https://hypxybgvxvpwfqflijty.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_x6A2XiGzM9F2Qlk9xwBUvA_UK3HoJJz";
 
@@ -28,8 +28,6 @@ form.addEventListener("submit", async (event) => {
     boton.textContent = "Validando...";
 
     try {
-        // La función resuelve el nombre de usuario en el servidor y valida
-        // la contraseña con Supabase Auth. No se consulta la tabla desde el navegador.
         const { data, error } = await supabaseClient.functions.invoke("login-usuario", {
             body: { usuario, contrasena }
         });
