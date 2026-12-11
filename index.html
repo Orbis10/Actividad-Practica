@@ -3,37 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Inicio de sesión de la actividad práctica.">
-    <title>Iniciar sesión | Actividad práctica</title>
+    <meta name="description" content="Página personal de Samuel Orbes.">
+    <title>SAMUEL ORBES</title>
     <link rel="stylesheet" href="hojaEstilo.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="login.js" defer></script>
 </head>
-<body class="login-page">
-    <main class="login-card">
-        <p class="eyebrow">ACTIVIDAD PRÁCTICA</p>
-        <h1>Iniciar sesión</h1>
-        <p class="intro">Ingresa tu usuario y contraseña para continuar.</p>
+<body>
+    <header>
+        <h1>SAMUEL ORBES</h1>
+        <p>de Cali</p>
+    </header>
 
-        <form id="login-form">
-            <label for="usuario">Usuario</label>
-            <input id="usuario" name="usuario" type="text"
-                placeholder="Ej. a10af" autocomplete="username"
-                minlength="3" maxlength="40"
-                pattern="[A-Za-z0-9._-]{3,40}" required>
+    <section>
+        <img src="foto.jpg" alt="Foto de presentación">
+        <iframe width="560" height="315"
+            src="https://www.youtube.com/embed/PejoFddR9C8?si=3qM6AzzuIXpPiTjr"
+            title="Video de presentación de YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
 
-            <label for="contrasena">Contraseña</label>
-            <input id="contrasena" name="contrasena" type="password"
-                placeholder="Escribe tu contraseña" autocomplete="current-password"
-                minlength="6" maxlength="128" required>
+    <main>
+        <h2>Sobre mí</h2>
+        <p><a href="https://aunarcali.edu.co/#/inicio" target="_blank" rel="noopener noreferrer">Soy estudiante de sistemas informáticos y estoy aprendiendo con cada día que pasa</a></p>
+        <h2>Mis intereses</h2>
+        <p>Fútbol y automovilismo.</p>
 
-            <button id="login-submit" type="submit">Enviar</button>
-            <p id="login-mensaje" class="form-message" role="alert" aria-live="polite"></p>
-        </form>
-        <a class="back-link" href="presentacion.html">Volver a la página personal</a>
+        <section class="conoceme">
+            <h2>¿Te conozco?</h2>
+            <p>Pulsa aquí para averiguarlo.</p>
+            <a class="cta-login" href="login.html">Pulsa aquí</a>
+        </section>
     </main>
+
+    <footer><p>«Empieza antes de estar listo». — Steven Pressfield</p></footer>
+    <script src="eventosPagina.js"></script>
 </body>
 </html>
