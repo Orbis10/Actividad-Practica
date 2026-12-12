@@ -12,16 +12,15 @@
 <main class="login-card crud-card">
 <p>ACTIVIDAD PRÁCTICA VI</p>
 <h1>Operaciones CRUD</h1>
-<p class="intro">Conéctate a la tabla compartida del profesor. No se crean tablas ni se modifica el esquema.</p>
+<p class="intro">Conectado al proyecto Supabase del profesor. Tabla seleccionada: <strong>usuariosAunar</strong>. No se crean tablas ni se modifica el esquema.</p>
 <form id="conexion-form">
-<label for="tabla">Nombre exacto de la tabla</label>
-<input id="tabla" required placeholder="Escribe el nombre de la tabla compartida">
-<button type="submit">Consultar registros</button>
+<input id="tabla" type="hidden" value="usuariosAunar">
+<button type="submit">Consultar usuarios</button>
 </form>
 <p id="crud-mensaje" class="form-message" role="status" aria-live="polite"></p>
 <section class="crud-list">
 <h2>Registros</h2>
-<div id="registros">Indica el nombre de la tabla y pulsa Consultar registros.</div>
+<div id="registros">Pulsa Consultar usuarios para cargar los registros de usuariosAunar.</div>
 </section>
 <section class="crud-list">
 <h2>Insertar o actualizar</h2>
