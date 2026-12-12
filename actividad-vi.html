@@ -1,46 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad práctica VI | CRUD</title>
-    <link rel="stylesheet" href="hojaEstilo.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="actividad-vi.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad práctica VI | CRUD Supabase</title>
+<link rel="stylesheet" href="hojaEstilo.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="actividad-vi.js" defer></script>
 </head>
 <body class="login-page">
-    <main class="login-card crud-card">
-        <p class="eyebrow">ACTIVIDAD PRÁCTICA VI</p>
-        <h1>Gestión de registros</h1>
-        <p class="intro">Crea, consulta, selecciona, actualiza y elimina registros en Supabase.</p>
-
-        <form id="crud-form">
-            <input id="registro-id" type="hidden">
-            <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" maxlength="100" required placeholder="Escribe un nombre">
-
-            <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" maxlength="254" required placeholder="nombre@correo.com">
-
-            <label for="descripcion">Descripción</label>
-            <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" required placeholder="Escribe una descripción"></textarea>
-
-            <button id="guardar-btn" type="submit">Insertar registro</button>
-            <button id="limpiar-btn" class="crud-secondary" type="button">Limpiar formulario</button>
-            <p id="crud-mensaje" class="form-message" role="status" aria-live="polite"></p>
-        </form>
-
-        <section class="crud-list">
-            <div class="crud-list-heading">
-                <h2>Registros guardados</h2>
-                <button id="recargar-btn" class="crud-secondary" type="button">Consultar</button>
-            </div>
-            <p class="intro">Selecciona un registro para cargarlo en el formulario. Después podrás actualizarlo o borrarlo.</p>
-            <div id="registros" aria-live="polite">Cargando registros...</div>
-        </section>
-
-        <a class="back-link" href="bienvenida.html">Volver</a>
-        <a class="back-link" href="index.html">Página personal</a>
-    </main>
+<main class="login-card crud-card">
+<p>ACTIVIDAD PRÁCTICA VI</p>
+<h1>Operaciones CRUD</h1>
+<p class="intro">Conéctate a la tabla compartida del profesor. No se crean tablas ni se modifica el esquema.</p>
+<form id="conexion-form">
+<label for="tabla">Nombre exacto de la tabla</label>
+<input id="tabla" required placeholder="Escribe el nombre de la tabla compartida">
+<button type="submit">Consultar registros</button>
+</form>
+<p id="crud-mensaje" class="form-message" role="status" aria-live="polite"></p>
+<section class="crud-list">
+<h2>Registros</h2>
+<div id="registros">Indica el nombre de la tabla y pulsa Consultar registros.</div>
+</section>
+<section class="crud-list">
+<h2>Insertar o actualizar</h2>
+<p class="intro">Escribe los campos y valores en formato JSON. Ejemplo: {"nombre":"Ana","correo":"ana@correo.com"}</p>
+<label for="datos">Datos del registro (JSON)</label>
+<textarea id="datos" rows="5" spellcheck="false" placeholder='{"columna":"valor"}'></textarea>
+<label for="pk-columna">Columna de clave primaria (para actualizar o borrar)</label>
+<input id="pk-columna" placeholder="Ej. id">
+<label for="pk-valor">Valor de la clave primaria</label>
+<input id="pk-valor" placeholder="Ej. 1">
+<div class="crud-actions">
+<button id="insertar-btn" type="button">Insertar</button>
+<button id="actualizar-btn" type="button">Actualizar</button>
+<button id="borrar-btn" class="crud-delete" type="button">Borrar</button>
+</div>
+<p class="intro">Para actualizar o borrar, selecciona un registro de la lista. La aplicación rellenará la clave primaria y los datos disponibles.</p>
+</section>
+<a class="back-link" href="bienvenida.html">Volver</a>
+<a class="back-link" href="index.html">Página personal</a>
+</main>
 </body>
 </html>
