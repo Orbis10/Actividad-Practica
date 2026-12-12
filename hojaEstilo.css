@@ -180,3 +180,24 @@ footer {
     .login-card { padding: 26px 21px; }
     section iframe { height: auto; aspect-ratio: 16 / 9; }
 }
+
+/* Enlaces y formularios adicionales de la actividad CRUD */
+.cta-secondary {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 10px 20px;
+    border: 2px solid #171717;
+    border-radius: 9px;
+    color: #171717;
+    font-weight: 700;
+}
+.cta-secondary:hover { background: #171717; color: #fff; }
+.extra-link { margin-top: 12px; }
+.success { color: #18733b; }
+.delete-account {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #ddd;
+}
+.delete-account h2 { margin-bottom: 8px; font-size: 1.2rem; text-align: center; }
+.delete-account p { color: #555; font-size: .9rem; line-height: 1.5; }
