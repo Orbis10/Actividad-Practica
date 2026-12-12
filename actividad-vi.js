@@ -11,7 +11,7 @@ const pkColumna = document.getElementById("pk-columna");
 const pkValor = document.getElementById("pk-valor");
 const mensaje = document.getElementById("crud-mensaje");
 const lista = document.getElementById("registros");
-let tablaActual = "";
+let tablaActual = "usuariosAunar";
 
 function avisar(texto, tipo = "") {
   mensaje.textContent = texto;
@@ -19,7 +19,7 @@ function avisar(texto, tipo = "") {
 }
 function tablaValida() {
   const nombre = tablaActual.trim();
-  if (!nombre) { avisar("Escribe primero el nombre exacto de la tabla.", "error"); return false; }
+  if (!nombre) { avisar("No se ha definido la tabla usuariosAunar.", "error"); return false; }
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(nombre)) { avisar("Nombre de tabla no válido. Usa el nombre simple de la tabla, sin espacios.", "error"); return false; }
   return true;
 }
